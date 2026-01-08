@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paola Scripilliti • Dashboard</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="image/logo.png" alt="Paola Scripilliti" onerror="this.style.display='none'">
+      <div>
+        <div class="brandTitle">Paola Scripilliti • Inteligência de Dados</div>
+        <div class="sub">Visão Executiva de Performance Social</div>
+      </div>
+    </div>
+
+    <div class="topbarActions">
+      <a class="btn" href="index.html">Voltar ao início</a>
+    </div>
+  </header>
+
+  <!-- LAYOUT DASH -->
+  <div class="dashLayout">
+
+    <!-- SIDEBAR (MESES) -->
+    <aside class="dashSidebar">
+      <div class="sideTitle">Filtros de período</div>
+
+      <button class="sideBtn active" data-month="2025-10">Outubro 2025</button>
+      <button class="sideBtn" data-month="2025-11">Novembro 2025</button>
+      <button class="sideBtn" data-month="2025-12">Dezembro 2025</button>
+
+      <!-- NOVO: Comparativo Geral -->
+      <button class="sideBtn sideBtnCompare" data-month="compare">Comparativo Geral</button>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="dashMain">
+
+      <!-- COMPARATIVO GERAL -->
+      <section class="card monthSection" id="comparativo" data-month="compare">
+        <div class="titleRow">
+          <h2>Comparativo Geral • Outubro x Novembro x Dezembro</h2>
+          <span class="badgeMini">Δ mês a mês + recomendações</span>
+        </div>
+      
+        <div class="sub">Totais do período e variações (Δ) em relação ao mês anterior, com foco em decisão.</div>
+      
+        <div class="tableScroll" style="margin-top:12px;">
+          <table class="compareTable">
+
+        <table class="table" style="margin-top:12px;">
+          <thead>
+            <tr>
+              <th>Mês</th>
+
+              <th>Views</th>
+              <th class="nowrap">Δ</th>
+
+              <th>Reach</th>
+              <th class="nowrap">Δ</th>
+
+              <th>Interações</th>
+              <th class="nowrap">Δ</th>
+
+              <th>Visitas</th>
+              <th class="nowrap">Δ</th>
+
+              <th>Seguidores</th>
+              <th class="nowrap">Δ</th>
+
+              <th class="nowrap">Eficiência<br><span class="sub">(Interações/Reach)</span></th>
+              <th class="nowrap">Δ</th>
+
+              <th class="nowrap">Intenção<br><span class="sub">(Visitas/Reach)</span></th>
+              <th class="nowrap">Δ</th>
+            </tr>
+          </thead>
+          <tbody id="compareTableBody"></tbody>
+        </table>
+
+        <div id="compareHighlights" class="quick" style="margin-top:12px;"></div>
+        <div id="compareInsights" class="quick" style="margin-top:10px;"></div>
+        <div id="nextMonthPlan" class="quick" style="margin-top:10px;"></div>
+      </section>
+
+      <!-- MESES (JS injeta aqui) -->
+      <div id="months"></div>
+
+    </main>
+
+  </div>
+
+  <!-- FONTE -->
+  <section class="card">
+    <div class="titleRow">
+      <h2>Fonte dos dados</h2>
+    </div>
+    <p class="sub">
+      Dados extraídos diretamente do Meta Business Suite.<br>
+      <p>Os números podem sofrer pequenas variações, pois a plataforma atualiza os dados retroativamente.</p>
+      <p>Na próxima atualização, a coleta será automatizada para garantir consistência total.</p>
+    </div>
+  </section>
+
+  <footer class="sub foot">
+    © Relatório interno • Paola Scripilliti
+  </footer>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,674 @@
+/* ======================================================
+   PAOLA SCRIPILLITTI — POWER BI PREMIUM (FINAL)
+   Ajuste final: Mugô (cores + capa + botões visíveis)
+====================================================== */
+
+:root{
+  --bg:#f3f4f6;
+  --card:#ffffff;
+  --border:#e5e7eb;
+
+  --text:#111827;
+  --muted:#6b7280;
+
+  /* Mugô (vermelho do logo) */
+  --primary:#b01f2d;
+  --primary-soft:#fdecee;
+
+  --success:#107c10;
+
+  --radius:6px;
+  --shadow:0 1px 2px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+  margin:0;
+  font-family:"Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+
+.container{
+  max-width:1280px;
+  margin:0 auto;
+  padding:20px 16px;
+}
+
+.sub{font-size:13px;color:var(--muted)}
+.foot{text-align:center;font-size:12px;padding:12px}
+
+/* =========================
+   FUNDO FULL (mesma imagem da capa)
+========================= */
+.homeBg{
+  position:relative;
+}
+.homeBg:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:url("../imagem/Experiência%20Figital%20no%20Mercado%20de%20Luxo.png");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  opacity:.14;
+  filter:saturate(.9) contrast(.95);
+  pointer-events:none;
+  z-index:-2;
+}
+.homeBg:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:linear-gradient(180deg, rgba(243,244,246,.92), rgba(243,244,246,.86));
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* =========================
+   BOTÕES — (Mugô)
+========================= */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+
+  padding:8px 14px;
+  font-size:13px;
+  font-weight:700;
+
+  border-radius:4px;
+  border:1px solid var(--border);
+  background:#fff;
+  color:var(--text);
+
+  transition:
+    border-color .15s ease,
+    box-shadow .15s ease,
+    transform .05s ease,
+    background .15s ease,
+    color .15s ease;
+}
+
+.btn:hover{
+  background:#fff;
+  border-color:var(--primary);
+  box-shadow:0 2px 6px rgba(0,0,0,.08);
+}
+
+.btn:active{
+  transform:translateY(1px);
+  box-shadow:none;
+}
+
+.btnPrimary{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#fff;
+}
+
+.btnPrimary:hover{
+  background:var(--primary);
+  border-color:#8f1723;
+  box-shadow:0 6px 18px rgba(176,31,45,.22);
+}
+
+.btnGhost{
+  background:#fff;
+  border-color:rgba(176,31,45,.35);
+  color:var(--primary);
+}
+.btnGhost:hover{
+  border-color:var(--primary);
+  box-shadow:0 6px 18px rgba(176,31,45,.12);
+}
+
+.btnWide{
+  width:100%;
+}
+
+/* =========================
+   HEADERS
+========================= */
+.homeHeader,
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:12px 16px;
+  box-shadow:var(--shadow);
+  margin-bottom:16px;
+}
+
+.homeBrand,
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.homeBrand img,
+.brand img{height:36px}
+
+.homeTitle,
+.brandTitle{
+  font-size:15px;
+  font-weight:800;
+}
+
+.homeActions,
+.topbarActions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+/* =========================
+   CARDS
+========================= */
+.card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+}
+
+.titleRow{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.titleRow h2{
+  margin:0;
+  font-size:15px;
+  font-weight:600;
+}
+
+.badge{
+  font-size:11px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--primary-soft);
+  color:var(--primary);
+  font-weight:700;
+}
+
+/* =========================
+   INDEX HERO
+========================= */
+.homeShell{
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:16px;
+  align-items:start;
+}
+
+.heroCard{
+  background:var(--primary);
+  color:#fff;
+  padding:28px;
+  border-radius:var(--radius);
+  box-shadow:0 12px 30px rgba(17,94,163,.18);
+  position:relative;
+  overflow:hidden;
+}
+
+/* capa dentro do card */
+.heroCover{
+  background:#0f1b2a;
+}
+.heroCover:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:var(--cover);
+  background-size:cover;
+  background-position:center;
+  opacity:.18;
+  filter:saturate(.9) contrast(.95);
+}
+.heroCover:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg, rgba(176,31,45,.92), rgba(12,18,30,.70));
+}
+.heroCover > *{
+  position:relative;
+  z-index:1;
+}
+
+.heroKicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  opacity:.95;
+  margin-bottom:10px;
+}
+
+.heroTitle{
+  font-size:34px;
+  font-weight:900;
+  margin:0 0 10px;
+}
+
+.heroSub{
+  font-size:14px;
+  line-height:1.6;
+  opacity:.95;
+  max-width:66ch;
+}
+
+.heroMeta{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+.pill{
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.22);
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+}
+
+/* =========================
+   SIDE CARD (Como usar + botões)
+========================= */
+.sideCard h3{
+  margin:0 0 6px;
+  font-size:15px;
+  font-weight:800;
+}
+.sideTitleMain{
+  margin:0 0 6px;
+  font-size:15px;
+  font-weight:900;
+}
+.listClean{
+  list-style:none;
+  padding:0;
+  margin:10px 0 0;
+  display:grid;
+  gap:10px;
+}
+.listClean li{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  line-height:1.45;
+  font-size:13px;
+  color:var(--text);
+}
+.dot{
+  width:8px;
+  height:8px;
+  margin-top:6px;
+  border-radius:999px;
+  background:var(--primary);
+  flex:0 0 auto;
+}
+.sideActions{
+  margin-top:14px;
+  display:grid;
+  gap:10px;
+}
+.sideNote{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--border);
+}
+
+/* =========================
+   SIDEBAR (MESES) — (mantido)
+========================= */
+.dashLayout{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:16px;
+}
+
+.dashSidebar{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:14px;
+  box-shadow:var(--shadow);
+}
+
+.sideTitle{
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  margin-bottom:10px;
+  text-transform:uppercase;
+}
+
+.sideBtn{
+  width:100%;
+  padding:10px 12px;
+  margin-bottom:8px;
+
+  font-size:13px;
+  font-weight:600;
+  text-align:left;
+
+  border-radius:4px;
+  border:1px solid var(--border);
+  background:#fff;
+  color:var(--text);
+
+  cursor:pointer;
+  transition:border-color .15s ease, box-shadow .15s ease, transform .05s ease;
+}
+.sideBtn:hover{
+  background:#fff;
+  border-color:var(--primary);
+  box-shadow:0 2px 6px rgba(0,0,0,.08);
+}
+.sideBtn:active{
+  transform:translateY(1px);
+  box-shadow:none;
+}
+.sideBtn.active{
+  background:var(--primary-soft);
+  border-color:var(--primary);
+  color:var(--primary);
+}
+
+/* =========================
+   KPIs / GRÁFICOS — (mantido)
+========================= */
+.kpis{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+}
+.kpi{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:12px;
+}
+.kpi .label{
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.kpi .val{
+  font-size:26px;
+  font-weight:700;
+  color:var(--primary);
+}
+
+.gridCharts{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.mini{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:12px;
+}
+.chartWrap{height:220px}
+
+/* =========================
+   TOPS — (mantido)
+========================= */
+.topsGrid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:12px;
+  margin-top:10px;
+}
+a.topsCard{
+  text-decoration:none !important;
+  color:inherit !important;
+}
+.topsCard{
+  display:flex;
+  gap:12px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:4px;
+  overflow:hidden;
+  box-shadow: var(--shadow);
+  transition: border-color .15s ease, box-shadow .15s ease, transform .05s ease;
+}
+.topsCard:hover{
+  background:#fff;
+  border-color:var(--primary);
+  box-shadow:0 2px 10px rgba(0,0,0,.10);
+}
+.topsCard:active{
+  transform:translateY(1px);
+  box-shadow: var(--shadow);
+}
+.topsImg{
+  width:120px;
+  min-width:120px;
+  position:relative;
+  background:#f9fafb;
+  border-right:1px solid var(--border);
+}
+.topsImg img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.topsRank{
+  position:absolute;
+  top:8px;
+  left:8px;
+  background:var(--primary);
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  padding:4px 8px;
+  border-radius:999px;
+}
+.topsInfo{
+  padding:10px 12px;
+  flex:1;
+}
+.topsType{
+  font-size:12px;
+  font-weight:800;
+  color:var(--primary);
+  margin-bottom:6px;
+}
+.topsStats{
+  font-size:13px;
+  line-height:1.55;
+  color:var(--text);
+}
+.topsStats b{font-weight:800}
+.topsId{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:6px;
+}
+
+/* =========================
+   QUICK BOX — (mantido)
+========================= */
+.quick{
+  background:#f9fafb;
+  border-left:4px solid var(--success);
+  padding:12px;
+  border-radius:4px;
+  font-size:13px;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media(max-width:1100px){
+  .homeShell{grid-template-columns:1fr}
+  .dashLayout{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .gridCharts{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .topsGrid{grid-template-columns:1fr}
+}
+
+/* botão comparativo (mantido) */
+.sideBtnCompare{
+  margin-top: 10px;
+  border-style: dashed;
+}
+.sideBtnCompare.active{
+  border-style: solid;
+}
+/* =========================
+   FUNDO GERAL — MUGÔ
+========================= */
+
+.homeBg{
+  min-height:100vh;
+  background:
+    /* foto Paola (segunda camada) */
+    linear-gradient(rgba(243,244,246,.92), rgba(243,244,246,.92)),
+    url("../imagem/Experiência Figital no Mercado de Luxo.png") center/cover no-repeat,
+    /* estampa Mugô */
+    url("../imagem/ESTAMPAS CAMISA.png") repeat;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.heroCover{
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(135deg, rgba(17,94,163,.95), rgba(17,94,163,.88));
+}
+
+/* LOGO CENTRAL */
+.heroLogo{
+  width:140px;
+  margin:0 auto 16px;
+  display:block;
+  opacity:.9;
+}
+
+/* =========================
+   BOTÕES — MUGÔ VISÍVEIS
+========================= */
+
+.btnPrimary{
+  background:#b11f2e;          /* vermelho Mugô */
+  border-color:#b11f2e;
+  color:#fff;
+}
+.btnPrimary:hover{
+  background:#9f1a27;
+  border-color:#9f1a27;
+  box-shadow:0 4px 14px rgba(177,31,46,.35);
+}
+
+.btnOutline{
+  background:#fff;
+  border:2px solid #b11f2e;
+  color:#b11f2e;
+}
+.btnOutline:hover{
+  background:#b11f2e;
+  color:#fff;
+}
+
+.btnGhost{
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.4);
+  color:#fff;
+}
+.btnGhost:hover{
+  background:rgba(255,255,255,.25);
+}
+
+/* Botões maiores no hero */
+.btnBig{
+  padding:12px 22px;
+  font-size:14px;
+  font-weight:700;
+}
+
+/* =========================
+   HEADER LOGO
+========================= */
+
+.logoSmall{
+  height:32px;
+}
+
+/* =========================
+   AJUSTES FINOS
+========================= */
+
+.heroTitle{
+  text-align:center;
+}
+
+.heroSub{
+  text-align:center;
+  max-width:680px;
+  margin:0 auto;
+}
+
+.heroActions{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:18px;
+}
+
+.sideCard{
+  align-self:flex-start;
+}
+/* =========================
+   FUNDO GERAL — MUGÔ (com estampa visível)
+========================= */
+
+.homeBg{
+  min-height:100vh;
+
+  /* ordem: TOP -> BOTTOM */
+  background:
+    /* véu leve (pra manter clean, mas não matar a estampa) */
+    linear-gradient(rgba(243,244,246,.72), rgba(243,244,246,.72)),
+
+    /* foto Paola suave */
+    url("imagem/ESTAMPAS CAMISA.png") center/cover no-repeat,
+
+    /* estampa Mugô (fica por baixo de tudo) */
+    url("../imagem/ESTAMPAS CAMISA.png") center/520px repeat;
+
+  background-attachment: fixed, fixed, fixed;
+}
